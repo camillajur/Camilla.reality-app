@@ -1,124 +1,553 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Разветвление Реальности</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            background: radial-gradient(circle at center, #1a0033, #000010 70%);
-            color: white;
-            text-align: center;
-        }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Разветвление реальности — PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600&display=swap" rel="stylesheet">
 
-        h1 {
-            margin-top: 30px;
-            font-size: 40px;
-            letter-spacing: 2px;
-            color: #d7b4ff;
-            text-shadow: 0 0 15px #9f5cff;
-        }
+<style>
+:root{
+  --bg1:#05000a;
+  --accent:#8a3bff;
+  --accent2:#c088ff;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Rubik',sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(130,40,220,0.08), transparent 10%),
+    linear-gradient(180deg,#070017 0%, #000 60%);
+  color:#fff;
+  min-height:100vh;
+}
+.stars{
+  position:fixed; inset:0; z-index:0; opacity:0.22;
+  background-image:url('https://i.imgur.com/6gWcG9H.png');
+  background-size:cover; filter:blur(4px);
+  transform:scale(1.2);
+  animation:drift 160s linear infinite;
+}
+@keyframes drift{
+  from{transform:translate(0,0) scale(1.2)}
+  to{transform:translate(-600px,400px) scale(1.2)}
+}
 
-        .container {
-            margin-top: 20px;
-            width: 90%;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 0 20px rgba(150, 80, 255, 0.2);
-            backdrop-filter: blur(6px);
-        }
+.header{
+  position:relative; z-index:2;
+  padding:26px 18px 6px; text-align:center;
+}
+h1{
+  margin:0; font-size:30px;
+  text-shadow:0 0 18px rgba(138,59,255,0.35)
+}
+.lead{
+  opacity:0.9; font-size:14px; margin-top:6px; color:#dbcaff
+}
 
-        input {
-            width: 95%;
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 6px;
-            border: none;
-            background: rgba(255,255,255,0.2);
-            color: white;
-        }
+.container{
+  position:relative; z-index:2;
+  max-width:1200px; margin:18px auto;
+  padding:18px;
+  display:flex; gap:18px;
+}
+.panel{
+  width:360px;
+  background:rgba(255,255,255,0.03);
+  border-radius:12px;
+  padding:16px;
+  border:1px solid rgba(200,150,255,0.05);
+  height:760px; overflow:auto;
+}
+.panel label{
+  display:block; margin-top:10px;
+  color:var(--accent2); font-size:13px;
+}
 
-        button {
-            margin-top: 15px;
-            padding: 12px 20px;
-            background: #9f5cff;
-            border: none;
-            border-radius: 6px;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-            box-shadow: 0 0 10px #9f5cff;
-        }
+.input, textarea, select{
+  width:100%; padding:10px;
+  border-radius:10px; border:1px solid rgba(255,255,255,0.05);
+  background:var(--glass); color:#fff;
+  margin-top:6px;
+}
+textarea{min-height:90px;}
 
-        button:hover {
-            background: #b87aff;
-        }
+.btn{
+  padding:10px 14px;
+  border-radius:10px; border:none;
+  background:linear-gradient(90deg,var(--accent),#a66cff);
+  color:#fff; cursor:pointer; font-weight:600;
+  box-shadow:0 8px 30px rgba(138,59,255,0.14)
+}
+.btn.ghost{
+  background:transparent; border:1px solid rgba(255,255,255,0.06);
+  box-shadow:none;
+}
+.btn.warn{
+  background:linear-gradient(90deg,#ff4d6d,#ff7fa6);
+}
 
-        .list {
-            margin-top: 25px;
-            text-align: left;
-        }
+.main{
+  flex:1;
+  background:rgba(255,255,255,0.02);
+  border-radius:12px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,0.05);
+  min-height:760px; overflow:auto;
+}
 
-        .event {
-            background: rgba(255,255,255,0.08);
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 6px;
-            border-left: 3px solid #c27dff;
-            animation: fade 0.4s ease-in-out;
-        }
+.controls{
+  display:flex; justify-content:space-between; margin-bottom:12px;
+}
+.counter{font-weight:700; color:var(--accent2)}
 
-        @keyframes fade {
-            from { opacity: 0; transform: translateY(10px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+.treeArea{padding:12px; min-height:400px;}
+ul.tree{list-style:none; padding-left:12px;}
+
+.node{
+  margin:8px 0; padding:10px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.03);
+  border-left:3px solid rgba(160,120,255,0.22);
+  position:relative;
+}
+.node .title{font-weight:700;}
+
+.highlight{
+  box-shadow:0 12px 40px rgba(100,0,150,0.3);
+  transform:translateY(-4px);
+}
+.node .meta{
+  font-size:12px; opacity:0.85; margin-top:6px;
+}
+.node .actions{
+  position:absolute; right:10px; top:10px;
+  display:flex; gap:6px;
+}
+.small{font-size:13px; padding:6px 8px;}
+
+.search{
+  width:100%; padding:8px 10px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  color:#fff;
+}
+
+.badge{
+  display:inline-block; padding:6px 10px;
+  border-radius:8px;
+  background:rgba(200,150,255,0.06);
+  color:var(--accent2);
+  font-weight:600; font-size:13px;
+}
+
+.footer{
+  padding:18px; text-align:center;
+  color:rgba(255,255,255,0.7);
+  font-size:13px;
+  margin-top:20px;
+}
+
+</style>
 </head>
 <body>
 
-<h1>🌌 Разветвление реальности</h1>
+<div class="stars"></div>
 
-<div class="container">
-    <p>Введите действие, после которого могла разветвиться ваша реальность:</p>
-    <input type="text" id="eventInput" placeholder="Например: одела синее платье">
-    <button onclick="addEvent()">Разветвить реальность</button>
-
-    <div class="list" id="eventList"></div>
+<div class="header">
+  <h1>🌌 Разветвление реальности — PRO</h1>
+  <div class="lead">
+    Интерактивная карта решений и событий с деревом мультивселенной
+  </div>
 </div>
 
+<div class="container">
+
+  <!-- Панель управления -->
+  <aside class="panel">
+    <label>Событие</label>
+    <input id="eventText" class="input" placeholder="Например: одела синее платье">
+
+    <label>Описание (необязательно)</label>
+    <textarea id="eventDesc" class="input" placeholder="Короткое пояснение..."></textarea>
+
+    <label>Добавить в ветвь</label>
+    <select id="parentSelect" class="input">
+      <option value="root">— Главная реальность —</option>
+    </select>
+
+    <div class="row" style="margin-top:14px;">
+      <button id="createBtn" class="btn">Создать ветвь</button>
+      <button id="undoBtn" class="btn ghost small">Отменить</button>
+    </div>
+
+    <label style="margin-top:18px;">Экспорт</label>
+    <div class="row">
+      <button id="exportImg" class="btn ghost small">PNG</button>
+      <button id="exportJson" class="btn ghost small">JSON</button>
+    </div>
+
+    <label style="margin-top:18px;">Импорт</label>
+    <div class="row">
+      <button id="importJson" class="btn ghost small">Загрузить JSON</button>
+      <button id="clearBtn" class="btn warn small">Очистить</button>
+    </div>
+
+    <label style="margin-top:18px;">Поиск</label>
+    <input id="searchInput" class="search" placeholder="Поиск по ветвям…">
+
+    <div style="margin-top:20px; font-size:13px; opacity:0.9;">
+      <div class="badge">Всего ветвлений: <span id="counter">0</span></div>
+
+      <h4 style="margin-top:16px; font-weight:600;">Таймлайн</h4>
+      <ol id="timeline" style="font-size:14px; padding-left:18px;"></ol>
+    </div>
+  </aside>
+
+  <!-- Основная зона дерева -->
+  <main class="main">
+    <div class="controls">
+      <div class="counter">Карта реальности: <span class="badge" id="siteCount">0</span></div>
+      <input id="filterInput" class="search" style="width:240px;" placeholder="Фильтр по тексту">
+    </div>
+
+    <div class="treeArea" id="treeArea">
+      <ul class="tree" id="rootTree"></ul>
+    </div>
+  </main>
+
+</div>
+
+<div class="footer">
+  Создано как материальный продукт исследовательского проекта «Мультивселенная».  
+  <br><br>
+  <strong>Сайт разработан: Гиниятуллина Камилла, 11А<br>
+  учащаяся ГАОУ «Адымнар»</strong>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-    let events = [];
+// ====== ХРАНЕНИЕ ДАННЫХ ======
 
-    function addEvent() {
-        const input = document.getElementById("eventInput");
-        const text = input.value.trim();
+const STORAGE_KEY = "reality_v2_data";
+let state = { nextId: 1, nodes: [] };
+let lastAction = null;
 
-        if (text === "") return;
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  render();
+}
 
-        events.push(text);
-        updateList();
+function load() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try { state = JSON.parse(raw); }
+    catch { state = { nextId: 1, nodes: [] }; }
+  }
+  render();
+}
 
-        input.value = "";
+function reset() {
+  state = { nextId: 1, nodes: [] };
+  save();
+}
+
+// ====== СОЗДАНИЕ / ПОИСК ======
+
+function createNode(text, desc, parentId) {
+  const node = {
+    id: state.nextId++,
+    text,
+    desc,
+    time: new Date().toLocaleString(),
+    children: []
+  };
+
+  if (parentId === "root") state.nodes.push(node);
+  else {
+    const parent = findNode(parentId);
+    parent ? parent.children.push(node) : state.nodes.push(node);
+  }
+
+  lastAction = { type: "add", nodeId: node.id };
+  save();
+}
+
+function findNode(id) {
+  function walk(list) {
+    for (const n of list) {
+      if (String(n.id) === String(id)) return n;
+      const res = walk(n.children);
+      if (res) return res;
+    }
+    return null;
+  }
+  return walk(state.nodes);
+}
+
+function deleteNodeById(id) {
+  function walk(list) {
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].id == id) {
+        list.splice(i, 1);
+        return true;
+      }
+      if (walk(list[i].children)) return true;
+    }
+    return false;
+  }
+  if (walk(state.nodes)) save();
+}
+
+// ====== ОТОБРАЖЕНИЕ ДЕРЕВА ======
+
+function buildParentOptions() {
+  const select = document.getElementById("parentSelect");
+  select.innerHTML = `<option value="root">— Главная реальность —</option>`;
+
+  function walk(list, prefix = "") {
+    for (const n of list) {
+      const opt = document.createElement("option");
+      opt.value = n.id;
+      opt.textContent = prefix + n.text + " (" + n.id + ")";
+      select.appendChild(opt);
+
+      walk(n.children, prefix + "↳ ");
+    }
+  }
+
+  walk(state.nodes);
+}
+
+function render() {
+  const root = document.getElementById("rootTree");
+  root.innerHTML = "";
+
+  function makeNode(n) {
+    const li = document.createElement("li");
+    li.className = "node";
+    li.dataset.id = n.id;
+
+    li.innerHTML = `
+      <div class="actions">
+        <button class="btn ghost small" onclick="copyLink(${n.id})">Ссылка</button>
+        <button class="btn ghost small" onclick="addToNode(${n.id})">Добавить</button>
+        <button class="btn ghost small" onclick="deleteNodeById(${n.id})">Удалить</button>
+      </div>
+      <div class="title">${n.text}</div>
+      <div class="meta">#${n.id} · ${n.time}</div>
+      ${n.desc ? `<div class="meta" style="margin-top:6px">${n.desc}</div>` : ""}
+    `;
+
+    if (n.children.length > 0) {
+      const ul = document.createElement("ul");
+      ul.className = "tree";
+      n.children.forEach(ch => ul.appendChild(makeNode(ch)));
+      li.appendChild(ul);
     }
 
-    function updateList() {
-        const list = document.getElementById("eventList");
-        list.innerHTML = "";
+    return li;
+  }
 
-        events.forEach((ev, index) => {
-            const div = document.createElement("div");
-            div.className = "event";
-            div.innerHTML = `<strong>Ветка ${index + 1}:</strong> ${ev}`;
-            list.appendChild(div);
-        });
+  state.nodes.forEach(n => root.appendChild(makeNode(n)));
+
+  buildParentOptions();
+  updateCounter();
+  buildTimeline();
+}
+
+// ====== СЧЁТЧИКИ ======
+
+function updateCounter() {
+  let count = 0;
+
+  function walk(list) {
+    list.forEach(n => {
+      count++;
+      walk(n.children);
+    });
+  }
+  walk(state.nodes);
+
+  document.getElementById("counter").textContent = count;
+  document.getElementById("siteCount").textContent = count;
+}
+
+function buildTimeline() {
+  const flat = [];
+
+  function walk(list) {
+    list.forEach(n => {
+      flat.push(n);
+      walk(n.children);
+    });
+  }
+  walk(state.nodes);
+
+  const timeline = document.getElementById("timeline");
+  timeline.innerHTML = "";
+
+  flat.slice(-15).reverse().forEach(n => {
+    const li = document.createElement("li");
+    li.textContent = `${n.time} — ${n.text}`;
+    timeline.appendChild(li);
+  });
+}
+
+// ====== ПОМОЩНИКИ ======
+
+function copyLink(id) {
+  navigator.clipboard.writeText(location.href + "#node-" + id);
+  alert("Ссылка скопирована!");
+}
+
+function addToNode(id) {
+  document.getElementById("parentSelect").value = id;
+  document.getElementById("eventText").focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ====== СОБЫТИЯ ======
+
+document.getElementById("createBtn").onclick = () => {
+  const text = document.getElementById("eventText").value.trim();
+  if (!text) return alert("Напиши событие");
+
+  const desc = document.getElementById("eventDesc").value.trim();
+  const parent = document.getElementById("parentSelect").value;
+
+  createNode(text, desc, parent);
+
+  document.getElementById("eventText").value = "";
+  document.getElementById("eventDesc").value = "";
+};
+
+document.getElementById("undoBtn").onclick = () => {
+  if (!lastAction) return alert("Нет действий");
+
+  deleteNodeById(lastAction.nodeId);
+  lastAction = null;
+};
+
+// Экспорт JPG
+document.getElementById("exportImg").onclick = () => {
+  const area = document.getElementById("treeArea");
+  html2canvas(area, { scale: 2 }).then(canvas => {
+    const a = document.createElement("a");
+    a.download = "reality_tree.png";
+    a.href = canvas.toDataURL();
+    a.click();
+  });
+};
+
+// Экспорт JSON
+document.getElementById("exportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {
+    type: "application/json"
+  });
+
+  const a = document.createElement("a");
+  a.download = "reality_data.json";
+  a.href = URL.createObjectURL(blob);
+  a.click();
+};
+
+// Импорт JSON
+document.getElementById("importJson").onclick = () => {
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = ".json";
+
+  inp.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        state = JSON.parse(ev.target.result);
+        save();
+      } catch {
+        alert("Ошибка загрузки");
+      }
+    };
+
+    reader.readAsText(file);
+  };
+
+  inp.click();
+};
+
+// Поиск
+document.getElementById("searchInput").oninput = e => {
+  const q = e.target.value.toLowerCase();
+
+  document.querySelectorAll(".node").forEach(n => {
+    const text = n.querySelector(".title").textContent.toLowerCase();
+    const desc = n.querySelector(".meta")?.textContent.toLowerCase() || "";
+    n.classList.toggle("highlight", text.includes(q) || desc.includes(q));
+  });
+};
+
+document.getElementById("filterInput").oninput = e => {
+  const q = e.target.value.toLowerCase();
+
+  if (!q) return render();
+
+  function filterList(list) {
+    const res = [];
+    for (const n of list) {
+      if (
+        n.text.toLowerCase().includes(q) ||
+        (n.desc && n.desc.toLowerCase().includes(q))
+      ) {
+        res.push({ ...n });
+      } else {
+        const children = filterList(n.children);
+        if (children.length) res.push({ ...n, children });
+      }
     }
+    return res;
+  }
+
+  const filtered = filterList(state.nodes);
+
+  const root = document.getElementById("rootTree");
+  root.innerHTML = "";
+
+  function make(n) {
+    const li = document.createElement("li");
+    li.className = "node";
+    li.innerHTML = `<div class="title">${n.text}</div>`;
+    if (n.children?.length) {
+      const ul = document.createElement("ul");
+      n.children.forEach(c => ul.appendChild(make(c)));
+      li.appendChild(ul);
+    }
+    return li;
+  }
+
+  filtered.forEach(n => root.appendChild(make(n)));
+};
+
+// Переход по ссылке (#node-id)
+window.onhashchange = () => {
+  const id = location.hash.replace("#node-", "");
+  if (!id) return;
+
+  const el = document.querySelector(`li.node[data-id="${id}"]`);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("highlight");
+    setTimeout(() => el.classList.remove("highlight"), 2000);
+  }
+};
+
+// Старт
+load();
 </script>
 
 </body>
